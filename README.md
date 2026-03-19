@@ -1,4 +1,4 @@
-# Shubham Shrivastava — Developer Portfolio
+# Tarun Sharma — Developer Portfolio
 
 A premium animated developer portfolio built with React, Vite, and Framer Motion.
 
