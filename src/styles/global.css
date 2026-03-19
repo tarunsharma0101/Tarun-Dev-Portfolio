@@ -26,6 +26,25 @@
   --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
+[data-theme='light'] {
+  --bg-primary: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-light: #f1f5f9;
+  --accent-primary: #ea580c;
+  --accent-primary-light: #f97316;
+  --accent-secondary: #0ea5e9;
+  --accent-secondary-light: #38bdf8;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --gradient-primary: linear-gradient(135deg, #ea580c, #f43f5e);
+  --gradient-accent: linear-gradient(135deg, #ea580c, #0ea5e9);
+  --gradient-bg: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 50%, #f8fafc 100%);
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 30px rgba(234, 88, 12, 0.15);
+}
+
 *,
 *::before,
 *::after {
@@ -52,6 +71,7 @@ body {
   max-width: 100vw;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 ::-webkit-scrollbar {

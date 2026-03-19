@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { FiSun, FiMoon } from 'react-icons/fi';
 import styles from './Navbar.module.css';
 
 const navItems = ['About', 'Projects', 'Timeline', 'Skills', 'Contact'];
@@ -7,6 +8,14 @@ const navItems = ['About', 'Projects', 'Timeline', 'Skills', 'Contact'];
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   useEffect(() => {
     const onScroll = () => {
@@ -44,15 +53,21 @@ export default function Navbar() {
           </li>
         </ul>
 
-        <button
-          className={`${styles.hamburger} ${mobileOpen ? styles.open : ''}`}
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Menu"
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        <div className={styles.controls}>
+          <button className={styles.themeToggle} onClick={toggleTheme} aria-label="Toggle Theme">
+            {theme === 'dark' ? <FiSun size={20} /> : <FiMoon size={20} />}
+          </button>
+
+          <button
+            className={`${styles.hamburger} ${mobileOpen ? styles.open : ''}`}
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Menu"
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
 
       <div className={`${styles.mobileMenu} ${mobileOpen ? styles.open : ''}`}>

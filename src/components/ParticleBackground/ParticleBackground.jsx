@@ -1,10 +1,21 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import styles from './ParticleBackground.module.css';
 
 export default function ParticleBackground() {
   const canvasRef = useRef(null);
+  const [isLight, setIsLight] = useState(() => document.documentElement.getAttribute('data-theme') === 'light');
 
   useEffect(() => {
+    const observer = new MutationObserver(() => {
+      setIsLight(document.documentElement.getAttribute('data-theme') === 'light');
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (isLight || !canvasRef.current) return;
+
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     let animationId;
@@ -56,10 +67,10 @@ export default function ParticleBackground() {
         if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
         if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
       }
-      draw() {
+      draw(rgb) {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(99, 102, 241, ${this.opacity})`;
+        ctx.fillStyle = `rgba(${rgb}, ${this.opacity})`;
         ctx.fill();
       }
     }
@@ -69,7 +80,7 @@ export default function ParticleBackground() {
       particles.push(new Particle());
     }
 
-    const connectParticles = () => {
+    const connectParticles = (rgb) => {
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
@@ -77,7 +88,7 @@ export default function ParticleBackground() {
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 160) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(99, 102, 241, ${0.1 * (1 - dist / 160)})`;
+            ctx.strokeStyle = `rgba(${rgb}, ${0.1 * (1 - dist / 160)})`;
             ctx.lineWidth = 0.8;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -89,11 +100,14 @@ export default function ParticleBackground() {
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const theme = document.documentElement.getAttribute('data-theme');
+      const rgb = theme === 'light' ? '234, 88, 12' : '99, 102, 241';
+
       particles.forEach((p) => {
         p.update();
-        p.draw();
+        p.draw(rgb);
       });
-      connectParticles();
+      connectParticles(rgb);
       animationId = requestAnimationFrame(animate);
     };
     animate();
@@ -103,7 +117,11 @@ export default function ParticleBackground() {
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMouseMove);
     };
-  }, []);
+  }, [isLight]);
 
-  return <canvas ref={canvasRef} className={styles.canvas} />;
+  return (
+    <div style={{ display: isLight ? 'none' : 'block' }}>
+      <canvas ref={canvasRef} className={styles.canvas} />
+    </div>
+  );
 }

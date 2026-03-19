@@ -35,7 +35,7 @@
   position: absolute;
   inset: -20px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-primary) 25%, transparent) 0%, transparent 70%);
   filter: blur(30px);
   z-index: 0;
 }
@@ -44,7 +44,7 @@
   position: absolute;
   inset: -8px;
   border-radius: 50%;
-  border: 2px solid rgba(99, 102, 241, 0.3);
+  border: 2px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
   z-index: 1;
 }
 
@@ -52,7 +52,7 @@
   position: absolute;
   inset: -20px;
   border-radius: 50%;
-  border: 1px solid rgba(99, 102, 241, 0.12);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 12%, transparent);
   z-index: 1;
 }
 
@@ -64,8 +64,8 @@
   object-position: center 20%;
   position: relative;
   z-index: 2;
-  border: 3px solid rgba(99, 102, 241, 0.4);
-  box-shadow: 0 0 40px rgba(99, 102, 241, 0.2);
+  border: 3px solid color-mix(in srgb, var(--accent-primary) 40%, transparent);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--accent-primary) 20%, transparent);
 }
 
 .textCol {
@@ -106,15 +106,15 @@
 }
 
 .rolePrimary {
-  background: rgba(99, 102, 241, 0.15);
+  background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
   color: var(--accent-primary-light);
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
 }
 
 .roleSecondary {
-  background: rgba(34, 197, 94, 0.1);
+  background: color-mix(in srgb, var(--accent-secondary) 10%, transparent);
   color: var(--accent-secondary-light);
-  border: 1px solid rgba(34, 197, 94, 0.25);
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 25%, transparent);
 }
 
 .statement {
@@ -144,7 +144,7 @@
   background: var(--gradient-primary);
   border-radius: var(--radius-sm);
   transition: var(--transition);
-  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--accent-primary) 30%, transparent);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -152,7 +152,7 @@
 
 .btnPrimary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.45);
+  box-shadow: 0 8px 30px color-mix(in srgb, var(--accent-primary) 45%, transparent);
 }
 
 .btnSecondary {
@@ -171,7 +171,7 @@
 
 .btnSecondary:hover {
   border-color: var(--accent-primary);
-  background: rgba(99, 102, 241, 0.06);
+  background: color-mix(in srgb, var(--accent-primary) 6%, transparent);
   transform: translateY(-3px);
 }
 
@@ -181,7 +181,7 @@
   font-weight: 600;
   color: var(--accent-secondary);
   background: transparent;
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 30%, transparent);
   border-radius: var(--radius-sm);
   transition: var(--transition);
   display: flex;
@@ -190,7 +190,7 @@
 }
 
 .btnOutline:hover {
-  background: rgba(34, 197, 94, 0.08);
+  background: color-mix(in srgb, var(--accent-secondary) 8%, transparent);
   transform: translateY(-3px);
 }
 
